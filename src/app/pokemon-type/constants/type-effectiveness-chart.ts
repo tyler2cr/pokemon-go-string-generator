@@ -1,10 +1,5 @@
 import {Type} from "./type";
-
-export interface TypeEffectiveness {
-  type: Type,
-  vulnerableTo: Type[],
-  resistantTo: Type[]
-}
+import {TypeEffectiveness} from "../interfaces/type-effectiveness";
 
 export const TypeEffectivenessChart: TypeEffectiveness[] = [
   {

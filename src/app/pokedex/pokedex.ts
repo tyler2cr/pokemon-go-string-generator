@@ -1,7 +1,7 @@
 import {Pokemon} from "./pokemon";
-import {Type} from "./type";
+import {Type} from "../pokemon-type/constants/type";
 import {Injectable} from "@angular/core";
-import {PokemonTypesApi} from "./pokemon-types-api";
+import {PokemonTypesApi} from "../pokemon-type/interfaces/pokemon-types-api";
 import {HttpClient} from "@angular/common/http";
 import {catchError, concatMap, filter, flatMap, from, map, mergeMap, Observable, of, pipe} from "rxjs";
 

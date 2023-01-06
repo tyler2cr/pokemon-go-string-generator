@@ -1,6 +1,7 @@
 import {Injectable} from '@angular/core';
-import {Type} from "./type";
-import {TypeEffectiveness, TypeEffectivenessChart} from "./type-effectiveness";
+import {Type} from "./constants/type";
+import {TypeEffectivenessChart} from "./constants/type-effectiveness-chart";
+import {TypeEffectiveness} from "./interfaces/type-effectiveness";
 
 @Injectable({
   providedIn: 'root'

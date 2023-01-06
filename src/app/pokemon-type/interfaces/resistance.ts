@@ -1,4 +1,4 @@
-import {Type} from "./type";
+import {Type} from "../constants/type";
 
 export interface Resistance {
   type: Type,

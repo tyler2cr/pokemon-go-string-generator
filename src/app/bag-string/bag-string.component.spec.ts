@@ -1,8 +1,8 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {BagStringComponent} from './bag-string.component';
-import {PokemonTypeService} from "../pokemon-type.service";
-import {Pokedex} from "../pokedex";
+import {PokemonTypeService} from "../pokemon-type/pokemon-type.service";
+import {Pokedex} from "../pokedex/pokedex";
 
 describe('BagStringComponent', () => {
   let component: BagStringComponent;
@@ -26,7 +26,8 @@ describe('BagStringComponent', () => {
 
   it('should return string for charmander defender', () => {
 
-    let battleCharmanderString: string = component.getBattleStringFor('charmander');
+    component.setBattleStringFor('charmander');
+    let battleCharmanderString: string = component.battleString || '';
 
     let moves: string[] = battleCharmanderString.split('&');
     expect(moves.length)
@@ -51,7 +52,7 @@ describe('BagStringComponent', () => {
   });
 
   it('should return string for bulbasaur  defender', () => {
-
-    expect(component.getBattleStringFor('bulbasaur')).toEqual("fail");
+    component.setBattleStringFor('bulbasaur')
+    expect(component.battleString).toEqual('fail');
   });
 });

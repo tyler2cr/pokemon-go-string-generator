@@ -1,9 +1,9 @@
 import {Component, OnInit} from '@angular/core';
-import {Pokedex} from "../pokedex";
-import {PokemonTypeService} from "../pokemon-type.service";
-import {Type} from "../type";
-import {TypeEffectiveness} from "../type-effectiveness";
-import {PokemonTypesApi} from "../pokemon-types-api";
+import {Pokedex} from "../pokedex/pokedex";
+import {PokemonTypeService} from "../pokemon-type/pokemon-type.service";
+import {Type} from "../pokemon-type/constants/type";
+import {PokemonTypesApi} from "../pokemon-type/interfaces/pokemon-types-api";
+import {TypeEffectiveness} from "../pokemon-type/interfaces/type-effectiveness";
 
 @Component({
   selector: 'app-bag-string',
@@ -24,11 +24,11 @@ export class BagStringComponent implements OnInit {
 
   selected() {
     if (this.selectedPokemonName) {
-      this.getBattleStringFor(this.selectedPokemonName);
+      this.setBattleStringFor(this.selectedPokemonName);
     }
   }
 
-  getBattleStringFor(pokemonName: string): void {
+  setBattleStringFor(pokemonName: string): void {
     let pokemon: PokemonTypesApi = this.pokedex.findByName(pokemonName);
 
     let typeEffectivenesses: TypeEffectiveness[] =
@@ -47,7 +47,7 @@ export class BagStringComponent implements OnInit {
 
   }
 
-  getBattleStringFromFileFor(pokemonName: string): void {
+  setBattleStringFromFileFor(pokemonName: string): void {
     this.pokedex.findByNameFromFile(pokemonName)
       .subscribe((pokemon: PokemonTypesApi) => {
         let typeEffectivenesses: TypeEffectiveness[] =
