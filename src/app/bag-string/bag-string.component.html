@@ -1,31 +1,44 @@
-<mat-form-field appearance="fill">
-  <mat-label id="select-a-pokemon-to-attack">
-    Select a pokemon to attack
-  </mat-label>
-  <mat-select [(value)]="selectedPokemonName"
-              aria-labelledby="select-a-pokemon-to-attack"
-              (selectionChange)="selected()">
-    <mat-option>None</mat-option>
-    <mat-option *ngFor="let pokemonName of pokedex.allNames().sort()" [value]="pokemonName">
-      {{pokemonName}}
-    </mat-option>
-  </mat-select>
-</mat-form-field>
-<mat-card *ngIf="selectedPokemonName">
+um<form>
+  <mat-form-field appearance="fill">
+    <mat-label id="select-a-pokemon-to-attack">
+      Select a pokemon to attack
+    </mat-label>
+    <input type="text"
+           placeholder="Pokemon Name"
+           aria-labelledby="select-a-pokemon-to-attack"
+           matInput
+           [formControl]="pokemonNameInput"
+           [matAutocomplete]="auto">
+    <mat-autocomplete #auto="matAutocomplete" >
+      <!--  <mat-select [(value)]="selectedPokemonName"-->
+      <!--              aria-labelledby="select-a-pokemon-to-attack"-->
+      <!--              (selectionChange)="selected()">-->
+      <!--    <mat-option>None</mat-option>-->
+      <mat-option *ngFor="let pokemonName of filteredPokemonNames | async" [value]="pokemonName">
+        {{pokemonName}}
+      </mat-option>
+      <!--  </mat-select>-->
+    </mat-autocomplete>
+  </mat-form-field>
+</form>
+<mat-card *ngIf="pokemonNameInput.valueChanges | async">
   <mat-card-title id="copy-this-string">
     Copy/paste this string into your pokemon bag filter to find pokemon with both fast and charged attacks that are
-    super effective against {{selectedPokemonName}}
+    super effective against {{pokemonNameInput.valueChanges | async}}
   </mat-card-title>
   <mat-card-content>
     <button
       mat-raised-button
       aria-labelledby="copy-this-string"
-      *ngIf="selectedPokemonName"
+      *ngIf="pokemonNameInput.valueChanges | async"
       [cdkCopyToClipboard]="battleString ? battleString : ''">
       <mat-icon>file_copy</mat-icon>
       <span>
-      {{battleString}}
+      {{setBattleStringFor(pokemonNameInput.valueChanges | async) || battleString}}
     </span>
     </button>
   </mat-card-content>
 </mat-card>
+
+
+{{pokemonNameInput.valueChanges | async}}
